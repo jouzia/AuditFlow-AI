@@ -1,9 +1,14 @@
-Here is a clean, comprehensive `README.md` with zero icons or emojis, reflecting your AuditFlow AI workspace (`project.html`, `style.css`, sample data generation, audit analysis, Q&A, review workflow, and activity trail):
-
-```markdown
 # AuditFlow AI
 
 AuditFlow AI is a web-based financial audit and anomaly-review workspace designed to help auditors upload or generate accounting datasets, run automated audit checks, inspect supporting evidence, ask natural-language questions about findings, and track review decisions with a verifiable activity trail.
+
+## Screenshots
+
+### Audit Workspace
+![AuditFlow AI Audit Workspace](assets/dashboard.jpg)
+
+### Sign In
+![AuditFlow AI Sign In](assets/login.jpg)
 
 ## Features
 
