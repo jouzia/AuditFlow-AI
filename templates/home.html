@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Welcome, {{ session.user|title }}</h1><p>{{ projects|length }} audits on file. Open one or start a new one.</p></section>
+<div class="cols"><section class="panel"><h2>Your projects</h2>
+{% for p in projects %}<a class="row" href="{{ url_for('view', pid=p.id) }}"><b>{{ p.name }}</b><span>{{ p.client }}</span><span>{{ 'Analysed' if p.analysis else 'Not analysed' }}</span></a>
+{% else %}<p>No audits yet. Create your first one.</p>{% endfor %}</section>
+<section class="panel"><h2>New audit</h2><form method="post" class="stack"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Project name <input name="name" required></label><label>Client <input name="client"></label>
+<label>Approval limit <input name="threshold" type="number" value="50000" min="1"></label><button>Create audit</button></form></section></div>{% endblock %}

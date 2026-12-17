@@ -1,0 +1,101 @@
+{
+ "SEQUENCE_GAP": [
+  "MOS-0017",
+  "MOS-0021",
+  "MOS-0022"
+ ],
+ "BENFORD (fabricated-looking amounts)": [
+  "JV-0001",
+  "JV-0003",
+  "JV-0013",
+  "JV-0014",
+  "JV-0016",
+  "JV-0018",
+  "JV-0026",
+  "JV-0030",
+  "JV-0042",
+  "JV-0060",
+  "JV-0067",
+  "JV-0068",
+  "JV-0076",
+  "JV-0089",
+  "JV-0090",
+  "JV-0103",
+  "JV-0104",
+  "JV-0111",
+  "JV-0125",
+  "JV-0128",
+  "JV-0137",
+  "JV-0140",
+  "JV-0154",
+  "JV-0156",
+  "JV-0161",
+  "JV-0188",
+  "JV-0189",
+  "JV-0195",
+  "JV-0212",
+  "JV-0224"
+ ],
+ "WEEKEND_POSTING": [
+  "JV-0011",
+  "JV-0157",
+  "JV-0187",
+  "JV-0204"
+ ],
+ "SELF_APPROVAL": [
+  "JV-0012",
+  "JV-0023",
+  "JV-0055",
+  "JV-0071"
+ ],
+ "EXTRACTION_REVIEW (smudged scan)": [
+  "JV-0039"
+ ],
+ "UNSUPPORTED_ENTRY (invoice file missing)": [
+  "JV-0050",
+  "JV-0095"
+ ],
+ "ROUND_AMOUNTS": [
+  "JV-0051",
+  "JV-0098",
+  "JV-0163"
+ ],
+ "AMOUNT_MISMATCH (digits swapped; bank paid the invoice amount)": [
+  "JV-0066"
+ ],
+ "POSSIBLE_DUPLICATE": [
+  "JV-0069"
+ ],
+ "UNSUPPORTED_ENTRY (no invoice number)": [
+  "JV-0084"
+ ],
+ "AMOUNT_MISMATCH (small)": [
+  "JV-0118"
+ ],
+ "BANK_AMOUNT_DIFF": [
+  "JV-0121"
+ ],
+ "DUPLICATE_ENTRY + DUPLICATE_PAYMENT": [
+  "JV-0133"
+ ],
+ "SPLIT_TRANSACTIONS": [
+  "JV-0138",
+  "JV-0139",
+  "JV-0145"
+ ],
+ "JUST_BELOW_THRESHOLD": [
+  "JV-0173"
+ ],
+ "NO_APPROVAL": [
+  "JV-0202"
+ ],
+ "FIRST_TIME_VENDOR": [
+  "JV-0216"
+ ],
+ "AMOUNT_OUTLIER": [
+  "JV-0219"
+ ],
+ "UNRECORDED_BANK_TXN": [
+  "CASH-WD-01"
+ ]
+}

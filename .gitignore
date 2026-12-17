@@ -1,0 +1,23 @@
+data/
+__pycache__/
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Flask, SQLite & runtime artifacts
+instance/
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

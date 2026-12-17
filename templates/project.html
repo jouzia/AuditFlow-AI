@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block body %}
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+
+{% set n_ledger = docs.get('ledger', 0) %}
+{% set n_bank = docs.get('bank', 0) %}
+{% set n_inv = docs.get('invoice', 0) %}
+{% set has_docs = (n_ledger + n_bank + n_inv) > 0 %}
+
+<section class="hero">
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.client }}</p>
+</section>
+
+<details class="panel doc-drawer" {% if not has_docs or not a %}open{% endif %}>
+    <summary class="doc-drawer-summary">
+        <span>Documents &amp; Controls</span>
+        <span class="muted-meta">{{ n_ledger }} ledger, {{ n_bank }} bank, {{ n_inv }} invoices</span>
+    </summary>
+
+    <form method="post" action="{{ url_for('upload', pid=p.id) }}" enctype="multipart/form-data" class="inline">
+        {{ token() }}
+        <label>Ledger <input type="file" name="ledger" accept=".csv,.xlsx"></label>
+        <label>Bank statement <input type="file" name="bank" accept=".csv,.xlsx"></label>
+        <label>Invoices <input type="file" name="invoice" multiple></label>
+        <button class="quiet">Upload</button>
+    </form>
+
+    <div class="inline">
+        <form method="post" action="{{ url_for('demo', pid=p.id) }}">
+            {{ token() }}
+            <button class="quiet">Load demo data</button>
+        </form>
+        <form method="post" action="{{ url_for('analyze', pid=p.id) }}">
+            {{ token() }}
+            <button>Run analysis</button>
+        </form>
+    </div>
+</details>
+
+{% if a %}
+<div class="stats">
+    {% for label, value in [('Ledger value', a.stats.ledger_value|money), ('Ledger entries', a.stats.ledger_entries),
+    ('Findings', total), ('Supported by invoice', a.stats.invoice_supported_pct ~ '%')] %}
+    <div><b>{{ value }}</b>{{ label }}</div>
+    {% endfor %}
+</div>
+
+<section class="cols">
+    <section class="panel">
+        <h2>Findings by severity</h2>
+        {% for s in ['critical','high','medium','low'] %}
+        {% set n = a.stats.by_severity.get(s, 0) %}
+        <div class="bar {{ s }}">
+            <span>{{ s|title }}</span>
+            <meter min="0" max="{{ total or 1 }}" value="{{ n }}"></meter>
+            <b>{{ n }}</b>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="panel">
+        <h2>Review progress</h2>
+        <progress value="{{ done }}" max="{{ total or 1 }}"></progress>
+        <p>{{ done }} of {{ total }} reviewed. <a href="{{ url_for('draft', pid=p.id) }}" target="_blank">Open draft
+                report</a> (press Ctrl+P to save as PDF).</p>
+        <details>
+            <summary>Tests performed</summary>
+            <table>
+                <tr>
+                    <th>Test</th>
+                    <th>Assertion</th>
+                    <th>Exceptions</th>
+                </tr>
+                {% for t in a.tests %}
+                <tr>
+                    <td>{{ t.name }}</td>
+                    <td>{{ t.assertion }}</td>
+                    <td>{{ t.exceptions }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            <p>Benford’s Law: {{ a.benford.verdict }}</p>
+        </details>
+    </section>
+</section>
+
+<section class="panel">
+    <h2>Ask about this audit</h2>
+    <form class="inline">
+        {% if show and show != 'ALL' %}<input type="hidden" name="show" value="{{ show }}">{% endif %}
+        <input name="q" value="{{ q }}" placeholder="summary, top risks, duplicates" aria-label="Question">
+        <button>Ask</button>
+    </form>
+    {% if reply %}<p class="answer">{{ reply.answer.replace('**','') }}</p>{% endif %}
+</section>
+
+<nav>
+    {% for k, label in [('ALL','All'),('OPEN','To review'),('CONFIRMED','Confirmed'),('DISMISSED','Dismissed')] %}
+    <a href="?show={{ k }}{% if q %}&q={{ q|urlencode }}{% endif %}" {% if show==k %}aria-current="page" {% endif %}>{{
+        label }}</a>
+    {% endfor %}
+</nav>
+
+<div class="findings-list">
+    <div class="findings-head" aria-hidden="true">
+        <span>Severity</span>
+        <span>Finding</span>
+        <span>Status</span>
+        <span class="num">Risk</span>
+    </div>
+
+    {% for f in findings %}
+    <details class="finding {{ f.severity }}" id="{{ f.id }}">
+        <summary class="finding-row">
+            <span class="sev-cell"><mark>{{ f.severity|title }}</mark></span>
+            <span class="title-cell">{{ f.title }}</span>
+            <span class="status-cell"><span class="status-pill">{{ f.status|title }}</span></span>
+            <span class="risk-cell num">{{ f.risk }}</span>
+        </summary>
+
+        <div class="finding-body">
+            <p>{{ f.why }}</p>
+            <p><strong>Next step:</strong> {{ f.procedure }}</p>
+            <div class="evidence">
+                {% for c in f.evidence %}
+                <table>
+                    <caption>{{ c.source }} {{ c.ref }}</caption>
+                    {% for k, v in c.fields.items() %}
+                    <tr>
+                        <th>{{ k }}</th>
+                        <td>{{ v if v is not none else '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+                {% endfor %}
+            </div>
+            <form method="post" action="{{ url_for('review', pid=p.id) }}" class="inline">
+                {{ token() }}
+                <input type="hidden" name="fkey" value="{{ f.id }}">
+                <input name="note" value="{{ f.note_by_auditor }}" placeholder="Note (needed to dismiss)"
+                    aria-label="Note">
+                <button name="status" value="CONFIRMED">Confirm</button>
+                <button class="quiet" name="status" value="DISMISSED">Dismiss</button>
+            </form>
+        </div>
+    </details>
+    {% else %}
+    <div class="finding-body">
+        <p>No findings in this view.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<details class="panel">
+    <summary>Activity trail: {{ 'intact' if intact else 'TAMPERED' }}</summary>
+    <table>
+        {% for r in rows %}
+        <tr>
+            <td>{{ r.ts }}</td>
+            <td>{{ r.actor }}</td>
+            <td>{{ r.action }}</td>
+            <td>{{ r.detail }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</details>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Sign in · AuditFlow AI{% endblock %}
+{% block bg_video %}
+<div class="media-bg media-bg--login" aria-hidden="true">
+    <video class="bg-video--light" autoplay loop muted playsinline preload="auto">
+        <source src="{{ url_for('static', filename='light_login.mp4') }}" type="video/mp4" />
+    </video>
+    <video class="bg-video--dark" autoplay loop muted playsinline preload="auto">
+        <source src="{{ url_for('static', filename='dark_login.mp4') }}" type="video/mp4" />
+    </video>
+    <div class="media-scrim"></div>
+</div>
+{% endblock %}
+{% block body %}
+<section class="login-split">
+    <div class="panel login-box">
+        <h1>Check every entry, not just a sample</h1>
+        <p class="subtitle">Access your AuditFlow AI workspace, ledgers, and audit findings.</p>
+
+        <ul class="login-highlights">
+            <li>Matches ledger, invoices, and bank statements</li>
+            <li>Flags duplicates and approval gaps automatically</li>
+            <li>Drafts the audit report from what you confirm</li>
+        </ul>
+
+        <form method="post" action="{{ url_for('login') }}" class="stack">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}" />
+
+            <label>
+                <span>Username</span>
+                <input type="text" name="username" required autocomplete="username" placeholder="Enter username" />
+            </label>
+
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" required autocomplete="current-password"
+                    placeholder="Enter password" />
+            </label>
+
+            <button type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-foot">
+            New here? <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

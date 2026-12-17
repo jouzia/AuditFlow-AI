@@ -1,0 +1,12 @@
+flask
+pandas
+numpy
+pypdf
+openpyxl
+requests
+reportlab
+# OPTIONAL (only needed for scanned images / scanned PDFs):
+# pytesseract
+# pdf2image
+# (also install the Tesseract program itself: https://github.com/UB-Mannheim/tesseract/wiki)
+scikit-learn  # optional: adds the machine-learning outlier test
