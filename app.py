@@ -12,7 +12,7 @@ import assistant, checks, extract, report, sampling
 
 DATA = ROOT / "data"; DATA.mkdir(exist_ok=True)
 USERS_FILE = DATA / "users.json"
-DEFAULT_USERS = {"happy": generate_password_hash("14")}
+DEFAULT_USERS = {"happy": generate_password_hash("14"),"mufi": generate_password_hash("060607")}
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
