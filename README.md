@@ -74,8 +74,6 @@ AuditFlow AI is a web-based financial audit and anomaly-review workspace designe
 
 ```
 
-To add this to your repo: save it as `README.md` in `C:\Users\jouzi_jqhl8tz\Downloads\auditflow`, then run:
-
 ```powershell
 git add README.md
 git commit -m "Add README documenting AuditFlow AI features and workflows"
