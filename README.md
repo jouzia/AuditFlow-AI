@@ -2,6 +2,13 @@
 
 AuditFlow AI is a web-based financial audit and anomaly-review workspace designed to help auditors upload or generate accounting datasets, run automated audit checks, inspect supporting evidence, ask natural-language questions about findings, and track review decisions with a verifiable activity trail.
 
+Team
+Shaik Jouzia Afreen H
+
+Mufidah Mehnaz MZ
+
+Santhoshini T
+
 ## Screenshots
 
 ### Audit Workspace
